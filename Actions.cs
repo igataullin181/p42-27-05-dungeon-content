@@ -18,9 +18,14 @@ public static class Actions
         if (game.Map.IsWall(newX, newY))
             return "Там стена.";
 
-        Monster monster = game.FindMonsterAt(newX, newY);
+                Monster monster = game.FindMonsterAt(newX, newY);
         if (monster != null)
-            return Combat.PlayerAttacks(player, monster);
+        {
+            string fight = Combat.PlayerAttacks(player, monster);
+            if (!monster.IsAlive)
+                game.CountKill();
+            return fight;
+        }
 
         bool isExit = game.Map.IsExit(newX, newY);
         if (isExit && !player.Bag.Has(Item.Key))

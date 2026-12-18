@@ -10,6 +10,7 @@ public class Game
     public Shop Shop { get; }
     public int Turn { get; private set; }       // сколько ходов сделано
     public bool IsWon { get; private set; }     // игрок дошёл до выхода
+    public int Kills { get; private set; }      // сколько монстров убил игрок
 
     // Игра закончена: победа или игрок погиб.
     public bool IsOver => IsWon || !Player.IsAlive;
@@ -54,6 +55,7 @@ public class Game
         Turn++;
 
         if (!IsWon)
+
         {
             string attacks = MonstersTurn();
             if (attacks != "")
@@ -124,5 +126,11 @@ public class Game
     public void Win()
     {
         IsWon = true;
+    }
+    
+        // Игрок убил монстра.
+    public void CountKill()
+    {
+        Kills++;
     }
 }
